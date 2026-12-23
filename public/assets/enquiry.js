@@ -53,7 +53,7 @@
       if (!response.ok || !data.enabled || !data.sitekey) throw new Error('Not configured');
       const script = document.createElement('script');
       script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-      script.async = true;
+      script.async = false;
       script.onload = () => {
         if (!window.turnstile) { setStatus(fallback, 'error'); return; }
         window.turnstile.ready(() => {
